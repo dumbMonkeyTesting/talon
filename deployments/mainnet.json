@@ -1,0 +1,55 @@
+{
+  "network": "mainnet",
+  "chainId": 999,
+  "deployer": "0x78e4f83A79A8a75e1604fc119b6b47be53B83960",
+  "vaultFactory": "0x233Cf92Ee5648c51447D8b32F03d548a7BEBD399",
+  "tradingVault": "0x4D4612d77c3A4C6317b20beC1e4cf5a1F0a92613",
+  "feeRouter": "0x149b80EF315Fbe85a4600CF8e00d7252dE6a64d3",
+  "buybackSender": "0xb5E42e5Fbcb718396227ba96Abd2Dac3B00b8561",
+  "buybackBurner": null,
+  "burnerTarget": "0x0000000000000000000000000000000000000000",
+  "security": "0x78e4f83A79A8a75e1604fc119b6b47be53B83960",
+  "reserve": "0x78e4f83A79A8a75e1604fc119b6b47be53B83960",
+  "operations": "0x78e4f83A79A8a75e1604fc119b6b47be53B83960",
+  "treasury": "0x78e4f83A79A8a75e1604fc119b6b47be53B83960",
+  "openAt": 1797736400,
+  "markets": [
+    {
+      "name": "BTC",
+      "perp": 0,
+      "szDecimals": 5,
+      "defaultLeverage": 20
+    },
+    {
+      "name": "ETH",
+      "perp": 1,
+      "szDecimals": 4,
+      "defaultLeverage": 20
+    },
+    {
+      "name": "SOL",
+      "perp": 5,
+      "szDecimals": 2,
+      "defaultLeverage": 20
+    },
+    {
+      "name": "HYPE",
+      "perp": 159,
+      "szDecimals": 2,
+      "defaultLeverage": 10
+    },
+    {
+      "name": "BNB",
+      "perp": 7,
+      "szDecimals": 3,
+      "defaultLeverage": 10
+    },
+    {
+      "name": "XRP",
+      "perp": 25,
+      "szDecimals": 0,
+      "defaultLeverage": 20
+    }
+  ],
+  "updatedAt": "2026-12-20T03:16:02.647Z"
+}
