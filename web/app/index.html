@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talon: rule-bound trading vaults on Hyperliquid</title>
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f7f9">
+  <link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="manifest" href="../manifest.webmanifest">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../"><img src="../mark.svg" alt="" width="26" height="26"><span>Talon</span></a>
+    <nav>
+      <a href="#/">Vaults</a>
+      <a href="#/create">Create</a>
+      <a href="#/portfolio">Portfolio</a>
+      <a href="#/token">$TALON</a>
+      <a href="#/docs">Docs</a>
+    </nav>
+    <div class="right">
+      <select id="net" title="Network">
+        <option value="testnet">Testnet</option>
+        <option value="mainnet">Mainnet</option>
+      </select>
+      <button id="connect">Connect wallet</button>
+    </div>
+  </header>
+  <div id="netwarn" class="banner" hidden>MAINNET: transactions use real funds.</div>
+  <main id="app"></main>
+  <footer class="foot mono"><span>Talon · rule-bound trading vaults on Hyperliquid</span><a class="social" data-x href="https://x.com" target="_blank" rel="noopener" aria-label="Talon on X"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></footer>
+  <div id="toasts"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

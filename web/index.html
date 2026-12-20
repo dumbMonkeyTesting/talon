@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talon: rule-bound trading vaults on Hyperliquid</title>
+<meta name="description" content="Talon vaults trade Hyperliquid perps under six on-chain rules. The manager sends orders. The USDC only ever goes home, to the people who deposited it.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<meta property="og:title" content="Talon: it can trade. It can't leave.">
+<meta property="og:description" content="Rule-bound trading vaults on Hyperliquid.">
+<meta property="og:image" content="og.png"><meta name="twitter:card" content="summary_large_image">
+<script>if (location.hash.startsWith("#/")) location.replace("app/" + location.hash); // old app links</script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top"><img src="mark.svg" alt="" width="26" height="26"><span>Talon</span></a>
+  <nav><a href="#how">How it works</a><a href="#rules">Rules</a><a href="#epoch">Epochs</a><a href="#exits">Exits</a><a href="#token">$TALON</a><a href="#contract">Contract</a></nav>
+  <a class="btn btn-ink" href="app/">Open app</a>
+</header>
+
+<main>
+  <!-- 00 · hero: the vault wall (kept from round 1) -->
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <p class="label"><span class="num">00</span> / Hyperliquid vaults</p>
+      <h1 class="display"><span class="l">It can trade.</span><span class="l dim">It can't leave.</span></h1>
+      <p class="lede">Talon vaults trade Hyperliquid perps under six on-chain rules. The manager sends orders. The USDC only ever goes home, to the people who deposited it.</p>
+      <div class="ctas"><a class="btn btn-rust" href="app/#/">Deposit USDC</a><a class="btn btn-line" href="#how">How a vault works</a></div>
+    </div>
+    <div class="wall-wrap" aria-hidden="true">
+      <canvas class="wall wall-hero"></canvas>
+      <div class="wall-card" hidden>
+        <b class="wc-name">tnMOMO</b><span class="wc-sub">example vault</span>
+        <dl><dt>TVL</dt><dd class="wc-tvl">$84,210</dd><dt>Lev. cap</dt><dd class="wc-lev">3x</dd><dt>Markets</dt><dd class="wc-mk">BTC ETH HYPE</dd></dl>
+      </div>
+    </div>
+    <p class="wall-note mono"><span>Next settlement in <b class="cd">--:--:--</b></span></p>
+  </section>
+
+  <!-- 01 · how it works: one plate, built as you scroll (sticky stage, the text scrolls normally) -->
+  <section class="sec story" id="how">
+    <header class="sec-head"><p class="label"><span class="num">01</span> / How it works</p>
+      <h2>Four steps, one contract. Watch a vault get built.</h2></header>
+    <div class="story-grid">
+      <div class="story-steps">
+        <article class="step" data-step="0">
+          <p class="step-n mono">01 · Create</p>
+          <h3>The manager writes the rules once.</h3>
+          <p>A manager names the vault, picks its share ticker and sets six rules: markets, price band, leverage, notional, turnover, drawdown. They are fixed at creation. No function can change them later.</p>
+        </article>
+        <article class="step" data-step="1">
+          <p class="step-n mono">02 · Activate</p>
+          <h3>2 USDC opens its own Hyperliquid account.</h3>
+          <p>Anyone sends 2 USDC across to HyperCore. That creates the vault's account there: one vault, one account, nobody else's money mixed in.</p>
+        </article>
+        <article class="step" data-step="2">
+          <p class="step-n mono">03 · Open</p>
+          <h3>Deposits queue, then settle at one price.</h3>
+          <p>Opening sets the first share price: one share for one USDC. Deposits join the open round and turn into <span class="mono">tnMOMO</span> shares at the next settlement, all at the same price.</p>
+        </article>
+        <article class="step" data-step="3">
+          <p class="step-n mono">04 · Trade</p>
+          <h3>Orders go through the keyhole. Money doesn't.</h3>
+          <p>The manager sends orders. The contract checks every rule first; an order that breaks one is refused on-chain with the rule's own error. The manager can never move the USDC itself.</p>
+        </article>
+      </div>
+      <div class="story-stage" aria-hidden="true">
+        <canvas class="story-canvas"></canvas>
+        <div class="hud mono">
+          <div><span>USDC in</span><b class="h-in">0.00</b></div>
+          <div><span>Share price</span><b class="h-out">–</b></div>
+          <div><span>Orders</span><b class="h-ord">sent 0 · refused 0</b></div>
+        </div>
+        <p class="stage-note mono">Example vault. Numbers are illustrative.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · rules: try an order against an example vault -->
+  <section class="sec rules" id="rules">
+    <header class="sec-head"><p class="label"><span class="num">02</span> / Six rules</p>
+      <h2>Try to break a rule.<br>The contract won't let you.</h2>
+      <p class="sub">This is the check every order goes through, in order, before it can reach the book. Change the order on the left and watch where the contract stops it.</p></header>
+    <div class="ticket-grid">
+      <form class="ticket" onsubmit="return false">
+        <div class="t-head"><img src="mark.svg" alt="" width="34" height="34"><div><b>Order ticket</b><small class="mono">tnMOMO · example vault</small></div><span class="auto mono">demo</span></div>
+        <fieldset class="seg t-market"><legend>Market</legend>
+          <label><input type="radio" name="mk" value="BTC" checked><span>BTC</span></label><label><input type="radio" name="mk" value="ETH"><span>ETH</span></label><label><input type="radio" name="mk" value="SOL"><span>SOL</span></label>
+          <label><input type="radio" name="mk" value="HYPE"><span>HYPE</span></label><label><input type="radio" name="mk" value="BNB"><span>BNB</span></label><label><input type="radio" name="mk" value="XRP"><span>XRP</span></label>
+        </fieldset>
+        <fieldset class="seg t-side"><legend>Side</legend>
+          <label><input type="radio" name="side" value="long" checked><span>Long</span></label><label><input type="radio" name="side" value="short"><span>Short</span></label>
+        </fieldset>
+        <label class="range"><span>Size <b class="v-size mono">$30,000</b></span><input type="range" name="size" min="1000" max="160000" step="1000" value="30000"></label>
+        <label class="range"><span>Limit vs oracle <b class="v-off mono">+0.2%</b></span><input type="range" name="off" min="-2" max="2" step="0.1" value="0.2"></label>
+        <label class="check"><input type="checkbox" name="ro"><span>Reduce-only</span></label>
+        <div class="t-state mono">
+          <span>Equity <b>$84,210</b></span><span>Open <b>$120,000</b></span><span>Traded this epoch <b>$290,000</b></span>
+          <label class="range dd"><span>Drawdown from peak <b class="v-dd">4.0%</b></span><input type="range" name="dd" min="0" max="20" step="0.5" value="4"></label>
+        </div>
+      </form>
+      <div class="checks">
+        <table class="rule-table">
+          <thead><tr><th>#</th><th>Rule</th><th>This vault</th><th>Your order</th></tr></thead>
+          <tbody>
+            <tr data-r="1"><td class="mono">1</td><td>Allowed markets</td><td>BTC · ETH · HYPE</td><td class="res mono"></td></tr>
+            <tr data-r="2"><td class="mono">2</td><td>Price band</td><td>±0.8% of the oracle</td><td class="res mono"></td></tr>
+            <tr data-r="3"><td class="mono">3</td><td>Leverage cap</td><td>3x, as if pending orders filled</td><td class="res mono"></td></tr>
+            <tr data-r="4"><td class="mono">4</td><td>Notional cap</td><td>$200,000 total exposure</td><td class="res mono"></td></tr>
+            <tr data-r="5"><td class="mono">5</td><td>Turnover cap</td><td>4x equity per epoch</td><td class="res mono"></td></tr>
+            <tr data-r="6"><td class="mono">6</td><td>Drawdown limit</td><td>15% from the high-water mark</td><td class="res mono"></td></tr>
+          </tbody>
+        </table>
+        <div class="verdict mono" aria-live="polite"><span class="v-text">–</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · every 8 hours: a scrubbable UTC day -->
+  <section class="sec epoch" id="epoch">
+    <header class="sec-head"><p class="label"><span class="num">03</span> / Every 8 hours</p>
+      <h2>Deposits and withdrawals wait for the turn, then settle together at one price.</h2></header>
+    <div class="day">
+      <div class="day-bar mono">
+        <span class="d-round">Round —</span>
+        <span class="d-q">—</span>
+        <span class="d-cut">—</span>
+        <span class="d-cd">settles in <b class="cd-day">--:--:--</b></span>
+        <span class="d-ctl"><button class="btn-mini play" type="button">Play the day</button><button class="btn-mini live" type="button" disabled>Live</button></span>
+      </div>
+      <canvas class="day-canvas" aria-label="A UTC day with settlements at 00:00, 08:00 and 16:00. Drag to move through it."></canvas>
+    </div>
+    <ol class="flow">
+      <li><b class="mono">Deposit</b><p>USDC joins the open round. Minimum $10. Cancel any time until 30 minutes before it settles.</p></li>
+      <li><b class="mono">Settle</b><p>Anyone can call it after the turn, and earns a 0.006 USDC tip. Orders pause 10 seconds before, so nothing moves the price mid-count.</p></li>
+      <li><b class="mono">Collect</b><p>Each depositor collects their own shares, so settling costs the same for 5 people or 5,000.</p></li>
+    </ol>
+  </section>
+
+  <!-- 04 · ways out: an exit simulator -->
+  <section class="sec exits" id="exits">
+    <header class="sec-head"><p class="label"><span class="num">04</span> / Ways out</p>
+      <h2>Three doors. All of them lead back to you.</h2>
+      <p class="sub">Follow $1,000 of <span class="mono">tnMOMO</span> shares through each one.</p></header>
+    <div class="doors" role="tablist">
+      <button class="door on" role="tab" aria-selected="true" data-d="0"><b class="big num">0%</b><span>Withdraw at settlement</span></button>
+      <button class="door" role="tab" aria-selected="false" data-d="1"><b class="big num">3%</b><span>Exit now</span></button>
+      <button class="door" role="tab" aria-selected="false" data-d="2"><b class="big num">24 h</b><span>Forced unwind</span></button>
+    </div>
+    <div class="track">
+      <div class="rail"><i class="fill"></i>
+        <span class="tick" style="--x:0">now</span><span class="tick" style="--x:.42">next settlement · <b class="nx">--:--</b></span><span class="tick" style="--x:.86">+24 h unpaid</span>
+        <i class="coin"><b>$1,000</b></i>
+      </div>
+      <div class="ledger mono" aria-live="polite">
+        <div class="lg" data-d="0"><p>Shares go into escrow now. At the next turn they become USDC at the settled price, <b>no fee</b>.</p><p>If the vault is short of cash, it pays pro-rata and the rest a round later.</p><dl><dt>You get</dt><dd>$1,000.00</dd><dt>When</dt><dd>next settlement</dd></dl></div>
+        <div class="lg" data-d="1" hidden><p>Paid at once from the vault's instant buffer, at the <b>lower</b> of the last and the live price. This vault's cap is 3x, so its fee is 3% (at least 1% per 1x).</p><dl><dt>You get</dt><dd>$970.00 now</dd><dt>Platform</dt><dd>$6.00 (one fifth)</dd><dt>Stays in vault</dt><dd>$24.00, for the others</dd></dl></div>
+        <div class="lg" data-d="2" hidden><p>If a withdrawal is still unpaid a day later, <b>anyone</b> can start closing the vault's positions, one slice a minute, and trading turns reduce-only.</p><p>The caller can't move USDC and earns nothing for it. The cash goes to the queue.</p><dl><dt>You get</dt><dd>$1,000.00, as positions close</dd><dt>Who acts</dt><dd>anyone</dd></dl></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · $TALON: where the platform's cut goes -->
+  <section class="sec token" id="token">
+    <header class="sec-head"><p class="label"><span class="num">05</span> / $TALON</p>
+      <h2>Half of what the platform earns buys $TALON and burns it.</h2>
+      <p class="sub">The platform earns a fifth of every performance fee and a fifth of every exit fee. The FeeRouter splits it. The burner buys slowly: never more than a 1% price move per 10 minutes.</p></header>
+    <div class="flowbox">
+      <canvas class="fee-canvas" aria-hidden="true"></canvas>
+      <div class="fee-ctl">
+        <label class="range"><span>Platform earnings per month <b class="v-rev mono">$40,000</b></span><input type="range" name="rev" min="0" max="100" step="1" value="44"></label>
+        <dl class="fee-out mono">
+          <div><dt>Buys + burns</dt><dd class="o-burn">$20,000</dd></div>
+          <div><dt>Reserve</dt><dd class="o-res">$8,000</dd></div>
+          <div><dt>Operations</dt><dd class="o-ops">$12,000</dd></div>
+          <div><dt>Per 10-min buy</dt><dd class="o-step">≈ $4.63</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="supply">
+      <dl class="facts">
+        <div><dt>Supply</dt><dd class="num">1,000,000,000</dd></div>
+        <div><dt>Mint</dt><dd>none, no owner</dd></div>
+        <div><dt>Burned</dt><dd class="num">0</dd></div>
+        <div><dt>Chain</dt><dd>Elysium</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 06 · the contract: look up any function (replaces the "No owner. No pause." list) -->
+  <section class="sec contract" id="contract">
+    <header class="sec-head"><p class="label"><span class="num">06</span> / The contract</p>
+      <h2>Everything a vault can do fits on one screen. Search it.</h2>
+      <p class="sub">These are all of the vault's write functions, plus the factory's one lever, and who can call each. Look for the one you're worried about.</p></header>
+    <div class="lookup">
+      <label class="search"><span class="mono">fn</span><input type="text" name="q" placeholder="try pause, withdrawAll, upgrade, owner" autocomplete="off" spellcheck="false"></label>
+      <p class="answer mono" aria-live="polite">&nbsp;</p>
+      <div class="fn-cols">
+        <div class="fn-col" data-who="you"><h4 class="mono">You</h4><ul></ul></div>
+        <div class="fn-col" data-who="anyone"><h4 class="mono">Anyone</h4><ul></ul></div>
+        <div class="fn-col" data-who="manager"><h4 class="mono">Manager</h4><ul></ul></div>
+        <div class="fn-col" data-who="security"><h4 class="mono">Security address</h4><ul></ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <canvas class="wall wall-foot" aria-hidden="true"></canvas>
+  <div class="foot-grid">
+    <div class="foot-brand"><a class="brand" href="#top"><img src="mark.svg" alt="" width="26" height="26"><span>Talon</span></a>
+      <p>Rule-bound trading vaults on Hyperliquid.</p>
+      <p class="mono live"><i></i>Next settlement <b class="cd">--:--:--</b></p>
+      <a class="social" data-x href="https://x.com" target="_blank" rel="noopener" aria-label="Talon on X"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+    <nav class="foot-col"><h4 class="mono">App</h4><a href="app/#/">Vaults</a><a href="app/#/create">Create a vault</a><a href="app/#/portfolio">Portfolio</a><a href="app/#/token">$TALON</a></nav>
+    <nav class="foot-col"><h4 class="mono">Read</h4><a href="#how">How it works</a><a href="#rules">The six rules</a><a href="app/#/docs">Docs</a><a href="app/#/token">Contract addresses</a></nav>
+  </div>
+</footer>
+
+<script type="module" src="/src/landing/index.js"></script>
+</body>
+</html>

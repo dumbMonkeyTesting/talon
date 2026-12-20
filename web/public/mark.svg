@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<!-- Talon v2 mark (plate-k4) | grid 4u | vault-door plate 8-92, 12u 45deg chamfers; cutout = keyhole head c(44,30) r13, then a straight keyhole flare (neck 13u at y41 -> 18u at y55), then both edges curl right into a talon: outer arc r36, inner arc r34, tip (78,80) (evenodd) -->
+<path fill="#c0662a" fill-rule="evenodd" d="M20 8H80L92 20V80L80 92H20L8 80V20ZM50.5 41.26A13 13 0 1 0 37.5 41.26L34 56A36 36 0 0 0 78 80A34 34 0 0 1 52 54Z"/>
+</svg>

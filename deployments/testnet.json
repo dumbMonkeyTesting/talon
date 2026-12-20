@@ -1,0 +1,60 @@
+{
+  "network": "testnet",
+  "chainId": 998,
+  "deployer": "0x630003591c5A336D5b0c3c08affac7a37b4f1637",
+  "vaultFactory": "0x113df75091CbE51Ea135C47326001a9614aF1b3f",
+  "tradingVault": "0x4517b6dC673987530B946a7198d33490B4275D24",
+  "feeRouter": "0x204248A76B795C93bA6feDD1e94627DB2D228175",
+  "buybackSender": "0xcF81753ba739C069663742f22f0fA554C6927ceC",
+  "buybackBurner": null,
+  "burnerTarget": "0x630003591c5A336D5b0c3c08affac7a37b4f1637",
+  "security": "0x630003591c5A336D5b0c3c08affac7a37b4f1637",
+  "reserve": "0x630003591c5A336D5b0c3c08affac7a37b4f1637",
+  "operations": "0x630003591c5A336D5b0c3c08affac7a37b4f1637",
+  "treasury": "0x630003591c5A336D5b0c3c08affac7a37b4f1637",
+  "openAt": 1797029553,
+  "markets": [
+    {
+      "name": "BTC",
+      "perp": 3,
+      "szDecimals": 5,
+      "defaultLeverage": 20
+    },
+    {
+      "name": "ETH",
+      "perp": 4,
+      "szDecimals": 4,
+      "defaultLeverage": 20
+    },
+    {
+      "name": "SOL",
+      "perp": 0,
+      "szDecimals": 2,
+      "defaultLeverage": 10
+    },
+    {
+      "name": "BNB",
+      "perp": 6,
+      "szDecimals": 3,
+      "defaultLeverage": 10
+    },
+    {
+      "name": "AVAX",
+      "perp": 7,
+      "szDecimals": 2,
+      "defaultLeverage": 10
+    },
+    {
+      "name": "SUI",
+      "perp": 25,
+      "szDecimals": 1,
+      "defaultLeverage": 10
+    }
+  ],
+  "updatedAt": "2026-12-11T23:36:30.219Z",
+  "testVault": "0xd63371C198eC29D543919934FBF31cF8095438E0",
+  "fastVaultFactory": "0x1ea1dD22AD68Ea94aaef79FA9B8eBa27A36214fC",
+  "fastEpochMinutes": 3,
+  "fastTestVault": "0x2a6Bb5508d5DeE685eB87140228c6611B3deDC8f",
+  "fastVaultFactoryEpochOnly": "0xc70C545Bb9550CE2FaCa2Ba92A82462dd5d1F7E7"
+}

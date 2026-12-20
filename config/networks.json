@@ -1,0 +1,66 @@
+{
+  "testnet": {
+    "label": "Testnet",
+    "hyperevm": {
+      "chainId": 998,
+      "name": "HyperEVM Testnet",
+      "rpc": "https://rpc.hyperliquid-testnet.xyz/evm",
+      "explorer": null
+    },
+    "elysium": {
+      "chainId": 99801,
+      "name": "Elysium Testnet",
+      "rpc": "https://testnet-rpc.elysium.kinetiq.xyz",
+      "explorer": "https://elysium.kinetiq.xyz/testnet-explorer"
+    },
+    "hyperliquidApi": "https://api.hyperliquid-testnet.xyz",
+    "hyperliquidApp": "https://app.hyperliquid-testnet.xyz",
+    "usdc": "0x2B3370eE501B4a559b57D449569354196457D8Ab",
+    "coreDepositWallet": "0x0B80659a4076E9E93C7DbE0f10675A16a3e5C206",
+    "elysiumInbox": "0x11178Df40CBf87a4343f4B3F8B09B366ceFA8Ec0",
+    "hype": { "token": 1105, "spot": 1035, "perp": 135, "coreReserve": 3000000 },
+    "markets": [
+      { "name": "BTC", "perp": 3, "szDecimals": 5, "defaultLeverage": 20 },
+      { "name": "ETH", "perp": 4, "szDecimals": 4, "defaultLeverage": 20 },
+      { "name": "SOL", "perp": 0, "szDecimals": 2, "defaultLeverage": 10 },
+      { "name": "BNB", "perp": 6, "szDecimals": 3, "defaultLeverage": 10 },
+      { "name": "AVAX", "perp": 7, "szDecimals": 2, "defaultLeverage": 10 },
+      { "name": "SUI", "perp": 25, "szDecimals": 1, "defaultLeverage": 10 }
+    ],
+    "marketsNote": "Testnet has no XRP perp and its HYPE perp is isolated-only (the vault requires cross margin), so AVAX and SUI stand in.",
+    "uniswapV4PoolManager": null,
+    "talonPool": null
+  },
+  "mainnet": {
+    "label": "Mainnet",
+    "hyperevm": {
+      "chainId": 999,
+      "name": "HyperEVM",
+      "rpc": "https://rpc.hyperliquid.xyz/evm",
+      "explorer": "https://hyperevmscan.io"
+    },
+    "elysium": {
+      "chainId": 99901,
+      "name": "Elysium",
+      "rpc": "https://rpc.elysium.kinetiq.xyz",
+      "explorer": "https://elyscan.live"
+    },
+    "hyperliquidApi": "https://api.hyperliquid.xyz",
+    "hyperliquidApp": "https://app.hyperliquid.xyz",
+    "usdc": "0xb88339CB7199b77E23DB6E890353E22632Ba630f",
+    "coreDepositWallet": "0x6B9E773128f453f5c2C60935Ee2DE2CBc5390A24",
+    "elysiumInbox": "0xce59f8B65ad41C9DAE4c07A0571a39824bD92cff",
+    "hype": { "token": 150, "spot": 107, "perp": 159, "coreReserve": 3000000 },
+    "markets": [
+      { "name": "BTC", "perp": 0, "szDecimals": 5, "defaultLeverage": 20 },
+      { "name": "ETH", "perp": 1, "szDecimals": 4, "defaultLeverage": 20 },
+      { "name": "SOL", "perp": 5, "szDecimals": 2, "defaultLeverage": 20 },
+      { "name": "HYPE", "perp": 159, "szDecimals": 2, "defaultLeverage": 10 },
+      { "name": "BNB", "perp": 7, "szDecimals": 3, "defaultLeverage": 10 },
+      { "name": "XRP", "perp": 25, "szDecimals": 0, "defaultLeverage": 20 }
+    ],
+    "marketsNote": "Same six markets, same order, as ArgoVault's deployed factory.",
+    "uniswapV4PoolManager": null,
+    "talonPool": null
+  }
+}
