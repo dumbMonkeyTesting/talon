@@ -3,7 +3,7 @@
 The order:
 
 1. **Deploy the vault contracts** on HyperEVM mainnet, with no token yet.
-2. **Put the website and the keeper** on the droplet.
+2. **Put the website and the keeper** on the droplet, with one command (Part 4).
 3. **Test everything on mainnet** with small amounts, until you can show it works.
 4. **Launch $TALON on Montra.**
 5. **Deploy the buyback burner** on Elysium and connect it, once.
@@ -44,11 +44,13 @@ Claude will:
    No `BURNER`: the BuybackSender is deployed without one.
 3. Check the result. All addresses are saved in `deployments/mainnet.json`.
 
+**Done on 20 Dec 2026** (OPEN_AT `1797736400`, vaults open now) from deployer `0x78e4f83A79A8a75e1604fc119b6b47be53B83960`: VaultFactory `0x233Cf92Ee5648c51447D8b32F03d548a7BEBD399`, TradingVault implementation `0x4D4612d77c3A4C6317b20beC1e4cf5a1F0a92613`, FeeRouter `0x149b80EF315Fbe85a4600CF8e00d7252dE6a64d3`, BuybackSender `0xb5E42e5Fbcb718396227ba96Abd2Dac3B00b8561`. Gas estimate for a redeploy: `npx hardhat run scripts/estimate-deploy.js --network hyperevm` (with the two mainnet variables; sends nothing).
+
 ---
 
 ## Part 2: Build the website
 
-On this computer, in `d:\Ai\projects\talon`:
+The upload script in Part 4 builds it for you. To build it by hand, on this computer, in `d:\Ai\projects\talon`:
 
 ```
 npm run build:mainnet
@@ -56,7 +58,7 @@ npm run build:mainnet
 
 The finished site is in `web\dist`. It's a plain static site with the network fixed to mainnet and no testnet switch. Until Part 8, the $TALON page shows "–" for the token and the burner.
 
-> You can put the droplet up before Part 1 if you like. Until the contracts exist, the site shows "not deployed yet". After Part 1, build and upload again (Part 9).
+> You can put the droplet up before Part 1 if you like. Until the contracts exist, the site shows "not deployed yet". After Part 1, upload again (Part 9).
 
 ---
 
@@ -71,108 +73,36 @@ The finished site is in `web\dist`. It's a plain static site with the network fi
 
 ---
 
-## Part 4: Put the website on the droplet
+## Part 4: Set up the droplet: website and keeper (one command)
 
-In **PowerShell** on this computer (replace `IP` with the droplet's IP):
+Two scripts do everything:
 
-```
-ssh root@IP
-```
+- `scripts\droplet-upload.ps1` runs **on this computer**. It builds the mainnet website, packs the project **without `.env`** (it stops if a `.env` gets in), uploads it to the droplet and starts `droplet.sh` there.
+- `scripts/droplet.sh` runs **on the droplet**. It adds swap (the 1 GB droplet needs it to compile), installs Node 22, Caddy and the firewall (SSH, HTTP and HTTPS only), puts the website in `/var/www/talon` with automatic HTTPS for your domain (and `www`, if its DNS record exists), puts the project in `/opt/talon`, compiles it, asks once for the **keeper's** private key, refuses the deployer's key, does a dry run of the keeper and starts it as a service that restarts by itself.
 
-On the droplet:
-
-```
-apt update && apt upgrade -y
-apt install -y caddy
-ufw allow OpenSSH && ufw allow 80 && ufw allow 443 && ufw --force enable
-```
-
-Tell Caddy about your domain (replace `yourdomain.com`):
-
-```
-cat > /etc/caddy/Caddyfile <<'EOF'
-yourdomain.com, www.yourdomain.com {
-    root * /var/www/talon
-    encode gzip
-    file_server
-}
-EOF
-systemctl reload caddy
-exit
-```
-
-Back in PowerShell on this computer, upload the site. `/var/www/talon` must not exist yet, so `dist` becomes that folder:
-
-```
-cd d:\Ai\projects\talon
-scp -r web\dist root@IP:/var/www/talon
-```
-
-Open `https://yourdomain.com`. Caddy gets the HTTPS certificate by itself on the first visit, which may take a few seconds.
-
----
-
-## Part 5: Run the keeper on the droplet
-
-The keeper settles each 8-hour epoch, checks drawdowns, rebalances and runs the buyback steps. Without it, vaults wait until someone presses **Settle epoch** by hand.
+**Before you run it, make the keeper wallet.** The keeper settles each 8-hour epoch, checks drawdowns, rebalances and runs the buyback steps. Without it, vaults wait until someone presses **Settle epoch** by hand.
 
 > **Use a new wallet for the keeper, not the deployer.** A key on a server is a key that can leak. The keeper only needs a little HYPE for gas, and it earns the 0.006 USDC settlement tips. Create a fresh wallet in MetaMask, export its private key, and send it about 0.2 HYPE on HyperEVM.
 
-On this computer, in PowerShell, pack the project. This leaves out `.env` and the generated folders:
+Then, in **PowerShell** on this computer (replace the IP and the domain):
 
 ```
 cd d:\Ai\projects\talon
-tar --exclude=node_modules --exclude=.env --exclude=artifacts --exclude=cache --exclude=build --exclude=web/dist -czf $env:TEMP\talon.tgz .
-scp $env:TEMP\talon.tgz root@IP:/root/
-ssh root@IP
+powershell -ExecutionPolicy Bypass -File scripts\droplet-upload.ps1 -Ip 1.2.3.4 -Domain yourdomain.com
 ```
 
-On the droplet:
+The first time, `ssh` asks whether to trust the droplet: type `yes`. Later the script asks for the keeper's private key. Paste it and press Enter (you won't see it as you paste). It is saved only in `/opt/talon/.env` on the droplet, readable by root only. The whole run takes about 5–10 minutes. At the end it shows the keeper's address and balance and `Done`.
+
+Open `https://yourdomain.com`. Caddy gets the HTTPS certificate by itself on the first visit, which may take a few seconds. If the script warned that your domain doesn't point at the droplet yet, wait for the DNS record from Part 3 and run the same command again.
+
+---
+
+## Part 5: Check the keeper
+
+The keeper is already running after Part 4. Watch its log at any time:
 
 ```
-curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
-apt install -y nodejs
-mkdir -p /opt/talon && tar -xzf /root/talon.tgz -C /opt/talon && cd /opt/talon
-npm ci
-npx hardhat compile
-nano .env
-```
-
-In `nano`, write these three lines, then save with Ctrl+O, Enter, Ctrl+X:
-
-```
-PRIVATE_KEY=<the KEEPER wallet's private key>
-TALON_NETWORK=mainnet
-ALLOW_MAINNET=yes
-```
-
-Then:
-
-```
-chmod 600 .env
-TALON_NETWORK=mainnet ALLOW_MAINNET=yes node scripts/keeper.mjs --dry --once
-```
-
-That run only reports what it would do. If it shows no errors, make the keeper start by itself and restart if it crashes:
-
-```
-cat > /etc/systemd/system/talon-keeper.service <<'EOF'
-[Unit]
-Description=Talon keeper
-After=network-online.target
-
-[Service]
-WorkingDirectory=/opt/talon
-ExecStart=/usr/bin/node scripts/keeper.mjs
-Restart=always
-RestartSec=30
-
-[Install]
-WantedBy=multi-user.target
-EOF
-systemctl daemon-reload
-systemctl enable --now talon-keeper
-journalctl -u talon-keeper -f
+ssh root@1.2.3.4 "journalctl -u talon-keeper -f"
 ```
 
 Press Ctrl+C to stop watching the log; the keeper keeps running.
@@ -242,20 +172,13 @@ The deployer wallet needs a little **HYPE on Elysium** for gas.
 
 ## Part 9: Updating later
 
-**Website:** on this computer, `npm run build:mainnet`, then in PowerShell:
+**Website and keeper:** run the same command as in Part 4. It rebuilds the website, uploads the code and restarts the keeper. It keeps the keeper's key on the droplet and won't ask for it again; the domain is remembered, so `-Domain` can be left out.
 
 ```
-ssh root@IP "rm -rf /var/www/talon"
-scp -r web\dist root@IP:/var/www/talon
+powershell -ExecutionPolicy Bypass -File scripts\droplet-upload.ps1 -Ip 1.2.3.4
 ```
 
-**Keeper:** pack and upload as in Part 5, then on the droplet:
-
-```
-tar -xzf /root/talon.tgz -C /opt/talon && cd /opt/talon && npm ci && npx hardhat compile && systemctl restart talon-keeper
-```
-
-`.env` is not in the package, so the keeper's key on the droplet stays as it is.
+To change the keeper's key: `ssh root@1.2.3.4 "rm /opt/talon/.env"`, then run the command again; it asks for the new key.
 
 ---
 
